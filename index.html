@@ -29,8 +29,7 @@
         "name": "Nano Drishti Analytical Services",
         "url": "https://www.nanodrishti.com/",
         "description": "Microscopic Insights, Macroscopic Impact. Scientific and analytical service provider specializing in advanced material characterization, microscopy, spectroscopy, and analytical testing solutions.",
-        "email": "nanodrishti@gmail.com",
-        "telephone": "+91-89517-64325",
+        "email": "admin@nanodrishti.com",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "#21, 4th Floor, Aashirwad Vasudhaa Silicon Greens, Chikkanagamangala",
@@ -42,8 +41,7 @@
         "serviceType": ["Material Characterization", "Microscopy", "Spectroscopy", "Analytical Testing", "Failure Analysis", "Quality Control"],
         "contactPoint": {
           "@type": "ContactPoint",
-          "telephone": "+91-89517-64325",
-          "email": "nanodrishti@gmail.com",
+          "email": "admin@nanodrishti.com",
           "contactType": "customer support",
           "availableLanguage": ["English", "Telugu", "Hindi"]
         }
@@ -1848,17 +1846,13 @@
             </div>
           </div>
           <div class="contact-card">
-            <div class="c-ico">📞</div>
-            <div>
-              <div class="c-label">Phone / WhatsApp</div>
-              <div class="c-val"><a href="tel:+918951764325">+91 89517 64325</a></div>
-            </div>
-          </div>
-          <div class="contact-card">
             <div class="c-ico">📧</div>
             <div>
               <div class="c-label">Email</div>
-              <div class="c-val"><a href="mailto:nanodrishti@gmail.com">nanodrishti@gmail.com</a></div>
+              <div class="c-val">
+                <a href="mailto:admin@nanodrishti.com">admin@nanodrishti.com</a><br />
+                <a href="mailto:jyoti@nanodrishti.com">jyoti@nanodrishti.com</a>
+              </div>
             </div>
           </div>
           <div class="contact-card">
@@ -1966,8 +1960,8 @@
         <div class="footer-tagline">Microscopic Insights, Macroscopic Impact</div>
         <p>
           #21, 4th Floor, Aashirwad Vasudhaa Silicon Greens, Chikkanagamangala, Bengaluru 560 099<br />
-          Phone: <a href="tel:+918951764325" style="color:#E2E8F0;text-decoration:none;">+91 89517 64325</a> ·
-          Email: <a href="mailto:nanodrishti@gmail.com" style="color:#E2E8F0;text-decoration:none;">nanodrishti@gmail.com</a>
+          Email: <a href="mailto:admin@nanodrishti.com" style="color:#E2E8F0;text-decoration:none;">admin@nanodrishti.com</a> ·
+          <a href="mailto:jyoti@nanodrishti.com" style="color:#E2E8F0;text-decoration:none;">jyoti@nanodrishti.com</a>
         </p>
       </div>
 
@@ -2138,7 +2132,7 @@
       const body = encodeURIComponent(
         `Name: ${name}\nOrganization: ${org}\nEmail: ${email}\nPhone: ${phone || 'N/A'}\nService: ${service}\nIndustry: ${industry}\n\nSample Description:\n${desc}`
       );
-      errEl.innerHTML = `Could not send automatically right now. Please <a href="mailto:nanodrishti@gmail.com?subject=${subject}&body=${body}" style="color:#991B1B;text-decoration:underline;font-weight:700;">send via your email app</a> or WhatsApp +91 89517 64325.`;
+      errEl.innerHTML = `Could not send automatically right now. Please <a href="mailto:admin@nanodrishti.com?subject=${subject}&body=${body}" style="color:#991B1B;text-decoration:underline;font-weight:700;">send via your email app</a>.`;
       errEl.style.display = 'block';
       errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } finally {
