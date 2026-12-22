@@ -1950,9 +1950,17 @@
           </div>
         </div>
 
-        <div class="form-group" style="margin-top:14px; margin-bottom:20px;">
+        <div class="form-group" style="margin-top:14px; margin-bottom:14px;">
           <label for="f-desc">Sample Description &amp; Requirements *</label>
           <textarea id="f-desc" placeholder="Briefly describe your sample type, number of samples, and what you want to measure or investigate..." required></textarea>
+        </div>
+
+        <div class="form-group" style="margin-bottom:20px;">
+          <label for="f-captcha">Quick Human Check *</label>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span id="f-captcha-q" style="padding:10px 14px;border-radius:10px;background:#F1F5F9;border:1.5px solid #CBD5E1;font-weight:800;font-size:0.95rem;color:#0F172A;white-space:nowrap;">3 + 4 = ?</span>
+            <input type="number" id="f-captcha" inputmode="numeric" placeholder="Answer" required style="max-width:130px;" />
+          </div>
         </div>
 
         <button class="btn btn-primary" id="submitBtn" type="button" onclick="submitForm()">Submit Enquiry →</button>
@@ -2066,6 +2074,15 @@
 
   const _pageLoadedAt = Date.now();
   let _lastSubmitAt = 0;
+  let _capA = Math.floor(Math.random() * 6) + 2;
+  let _capB = Math.floor(Math.random() * 5) + 1;
+  function _refreshCaptcha() {
+    _capA = Math.floor(Math.random() * 6) + 2;
+    _capB = Math.floor(Math.random() * 5) + 1;
+    const q = document.getElementById('f-captcha-q');
+    if (q) q.textContent = `${_capA} + ${_capB} = ?`;
+  }
+  _refreshCaptcha();
 
   // Automatic email trigger via FormSubmit AJAX
   async function submitForm() {
@@ -2095,9 +2112,17 @@
     const service = document.getElementById('f-service').value;
     const industry = document.getElementById('f-industry').value;
     const desc = document.getElementById('f-desc').value.trim();
+    const capAns = document.getElementById('f-captcha').value.trim();
 
     if (!name || !org || !email || !service || !industry || !desc) {
       errEl.textContent = 'Please fill in all required fields marked with *.';
+      errEl.style.display = 'block';
+      errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    if (Number(capAns) !== (_capA + _capB)) {
+      errEl.textContent = 'Please enter the correct answer to the Quick Human Check.';
       errEl.style.display = 'block';
       errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
@@ -2152,7 +2177,8 @@
       sucEl.textContent = 'Enquiry sent to Nano Drishti! Our team will respond within 24–48 business hours.';
       sucEl.style.display = 'block';
       sucEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      document.querySelectorAll('#f-name,#f-org,#f-email,#f-phone,#f-desc').forEach(el => el.value = '');
+      document.querySelectorAll('#f-name,#f-org,#f-email,#f-phone,#f-desc,#f-captcha').forEach(el => el.value = '');
+      _refreshCaptcha();
       document.getElementById('f-service').value = '';
       document.getElementById('f-industry').value = '';
     } catch (err) {
