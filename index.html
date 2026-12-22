@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://formsubmit.co https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <title>Nano Drishti Analytical Services | Microscopic Insights, Macroscopic Impact</title>
   <meta name="description" content="Nano Drishti Analytical Services — Microscopic Insights, Macroscopic Impact. Advanced material characterization, SEM-EDS, TEM, AFM, XRD, FTIR, Raman, HPLC, GC-MS, ICP-MS &amp; NMR testing in Bengaluru, serving India." />
@@ -1872,6 +1876,12 @@
         <div id="form-success"></div>
         <div id="form-error"></div>
 
+        <!-- Honeypot anti-bot field -->
+        <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+          <label for="f-hp">Leave blank</label>
+          <input type="text" id="f-hp" tabindex="-1" autocomplete="off" />
+        </div>
+
         <div class="form-grid two-col">
           <div class="form-group">
             <label for="f-name">Your Name *</label>
@@ -2054,8 +2064,30 @@
     });
   });
 
+  const _pageLoadedAt = Date.now();
+  let _lastSubmitAt = 0;
+
   // Automatic email trigger via FormSubmit AJAX
   async function submitForm() {
+    const hp = document.getElementById('f-hp');
+    if (hp && hp.value.trim() !== '') return;
+
+    const errEl = document.getElementById('form-error');
+    const sucEl = document.getElementById('form-success');
+    errEl.style.display = 'none';
+    sucEl.style.display = 'none';
+
+    if (Date.now() - _pageLoadedAt < 3000) {
+      errEl.textContent = 'Please take a moment to review your details before submitting.';
+      errEl.style.display = 'block';
+      return;
+    }
+    if (Date.now() - _lastSubmitAt < 60000) {
+      errEl.textContent = 'Enquiry already submitted recently. Please wait a minute before sending another.';
+      errEl.style.display = 'block';
+      return;
+    }
+
     const name = document.getElementById('f-name').value.trim();
     const org = document.getElementById('f-org').value.trim();
     const email = document.getElementById('f-email').value.trim();
@@ -2063,11 +2095,6 @@
     const service = document.getElementById('f-service').value;
     const industry = document.getElementById('f-industry').value;
     const desc = document.getElementById('f-desc').value.trim();
-
-    const errEl = document.getElementById('form-error');
-    const sucEl = document.getElementById('form-success');
-    errEl.style.display = 'none';
-    sucEl.style.display = 'none';
 
     if (!name || !org || !email || !service || !industry || !desc) {
       errEl.textContent = 'Please fill in all required fields marked with *.';
@@ -2121,6 +2148,7 @@
         throw new Error(data.message || 'Submission failed');
       }
 
+      _lastSubmitAt = Date.now();
       sucEl.textContent = 'Enquiry sent to Nano Drishti! Our team will respond within 24–48 business hours.';
       sucEl.style.display = 'block';
       sucEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
